@@ -52,6 +52,7 @@ class StockMove(models.Model):
     @api.depends('move_line_ids')
     def _compute_is_alerte(self):
         for obj in self:
+            obj.is_alerte=False
             if obj.picking_id:
                 alerte=False
                 state=obj.picking_id.state
