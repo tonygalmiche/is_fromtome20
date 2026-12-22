@@ -12,13 +12,13 @@
                 <h1>Ordre de paiement n°<span t-field="o.name"/></h1>
                 <table style="width:100%">
                     <tbody>
-                        <tr><td>Mode de paiement                        </td><td><span t-field="o.payment_mode_id"/></td></tr>
+                        <tr><td>Mode de paiement                        </td><td><span t-field="o.payment_method_line_id"/></td></tr>
                         <tr><td>Journal de banque                       </td><td><span t-field="o.journal_id"/></td></tr>
                         <tr><td>Compte bancaire                         </td><td><span t-field="o.company_partner_bank_id"/></td></tr>
                         <tr><td>Type de paiement                        </td><td><span t-field="o.payment_type"/></td></tr>
                         <tr><td>Type de la date d'exécution du paiement </td><td><span t-field="o.date_prefered"/></td></tr>
                         <tr><td>Date de la génération du fichier        </td><td><span t-field="o.date_generated"/></td></tr>
-                        <tr><td>Généré par                              </td><td><span t-field="o.generated_user_id"/></td></tr>
+                        <tr><td>Généré par                              </td><td><span t-field="o.is_generated_user_id"/></td></tr>
                         <tr><td>Date de téléchargement du fichier       </td><td><span t-field="o.date_uploaded"/></td></tr>
                         <tr><td>Description                             </td><td><span t-field="o.description"/></td></tr>
                     </tbody>
@@ -56,7 +56,7 @@
     <template id="report_account_payment_order">
         <t t-call="web.html_container">
             <t t-foreach="docs" t-as="o">
-                <t t-set="lang" t-value="o.generated_user_id.partner_id.lang"/>
+                <t t-set="lang" t-value="o.is_generated_user_id.lang or 'fr_FR'"/>
                 <t t-call="is_fromtome20.report_account_payment_order_document" t-lang="lang"/>
             </t>
         </t>
@@ -82,7 +82,7 @@
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">is_fromtome20.report_account_payment_order</field>
         <field name="paperformat_id" ref="is_fromtome20.report_account_payment_order_paperformat"/>
-        <field name="binding_model_id" ref="account_payment_order.model_account_payment_order"/>
+        <field name="binding_model_id" ref="account_payment_batch_oca.model_account_payment_order"/>
         <field name="binding_type">report</field>
     </record>
 </odoo>

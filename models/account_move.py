@@ -177,10 +177,10 @@ class AccountMove(models.Model):
                 # v20 : _get_reconciled_info_JSON_values supprimé => paiements du widget de la facture (mêmes clés, dont date)
                 payments = (obj.invoice_payments_widget or {}).get('content', [])
                 for payment in payments:
-                    if date_paiement==False:
-                        date_paiement = payment['date']
-                    if payment['date']>date_paiement:
-                        date_paiement = payment['date']
+                    # date en texte si le widget vient du cache
+                    date_payment = fields.Date.to_date(payment['date'])
+                    if date_paiement==False or date_payment>date_paiement:
+                        date_paiement = date_payment
             if date_paiement:
                 delai_paiement=(date_paiement-obj.invoice_date).days
             obj.is_date_paiement  = date_paiement

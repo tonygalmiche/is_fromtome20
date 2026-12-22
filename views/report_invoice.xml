@@ -208,6 +208,9 @@
 
         <!-- Mentions de la v14 -->
         <xpath expr="//div[@id='payment_term']" position="inside">
+            <p t-if="o.preferred_payment_method_line_id">
+                Mode de paiement : <span t-field="o.preferred_payment_method_line_id.name"/>
+            </p>
             <p>
                 Sans escompte. Pénalités en cas de retard de paiement : 3 fois le taux d’intérêt légal.<br />
                 Indemnité forfaitaire pour frais de recouvrement : 40€ en cas de retard de paiement (Art L441-3 et L441-6 du Code de Commerce).

@@ -5,13 +5,20 @@ from datetime import date,timedelta
 from calendar import monthrange
  
 
-# OCA 20.0 : account_payment_order (account_payment_batch_oca) non disponible en 20.0 (28/09/2026), à décommenter après son portage
-# class AccountPaymentOrder(models.Model):
-#     _inherit = 'account.payment.order'
-#
-#     #Champ créé uniquement pour pouvoir faire un PDF
-#     partner_id          = fields.Many2one('res.partner','Partenaire', related='generated_user_id.partner_id')
-#     is_export_compta_id = fields.Many2one('is.export.compta', 'Folio', copy=False)
+class AccountPaymentOrder(models.Model):
+    _inherit = 'account.payment.order'
+
+    # « Généré par » (generated_user_id) : supprimé du module OCA en v20, nécessaire pour le PDF
+    is_generated_user_id = fields.Many2one('res.users', 'Généré par', readonly=True, copy=False)
+    #Champ créé uniquement pour pouvoir faire un PDF
+    partner_id           = fields.Many2one('res.partner','Partenaire', related='is_generated_user_id.partner_id')
+    is_export_compta_id  = fields.Many2one('is.export.compta', 'Folio', copy=False)
+
+
+    def open2generated(self):
+        res = super().open2generated()
+        self.is_generated_user_id = self.env.user
+        return res
 
 
 class AccountPaymentTermLine(models.Model):

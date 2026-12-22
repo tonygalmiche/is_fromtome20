@@ -386,8 +386,7 @@ class SaleOrder(models.Model):
         return self.partner_id.commercial_partner_id or self.partner_id
 
 
-    # OCA 20.0 : payment_mode_id (account_payment_sale) non disponible en 20.0 (28/09/2026), à remettre dans le depends après son portage
-    @api.depends('partner_id')
+    @api.depends('partner_id', 'preferred_payment_method_line_id')
     def _compute_is_alerte_client(self):
         for obj in self:
             alertes = []
@@ -402,11 +401,10 @@ class SaleOrder(models.Model):
                 # OCA 20.0 : l10n_fr_siret (siren) non disponible en 20.0 (28/09/2026), à décommenter après son portage
                 # if partner.country_id.code == 'FR' and not partner.siren:
                 #     alertes.append("SIREN non renseigné sur la fiche client")
-                # OCA 20.0 : account_payment_partner / account_payment_sale (modes de paiement) non disponibles en 20.0 (28/09/2026), à décommenter après leur portage
-                # modes = obj.payment_mode_id | partner.customer_payment_mode_id
-                # traite = any(m.payment_method_code == 'fr_lcr' or 'TRAITE' in (m.name or '').upper() for m in modes)
-                # if traite and not partner.bank_ids:
-                #     alertes.append("RIB non renseigné sur la fiche client (mode de paiement en traite)")
+                modes = (obj.preferred_payment_method_line_id | partner.property_inbound_payment_method_line_id).sudo()
+                traite = any(m.code == 'fr_lcr' or 'TRAITE' in (m.name or '').upper() for m in modes)
+                if traite and not partner.bank_ids:
+                    alertes.append("RIB non renseigné sur la fiche client (mode de paiement en traite)")
             obj.is_alerte_client = "\n".join(alertes) or False
 
 

@@ -36,10 +36,12 @@ InfoSaône - Module Odoo 20 pour Fromtome
         # Régions françaises des partenaires (OCA l10n-france, 20.0 depuis le 11/11/2026) : lien symbolique
         # fromtome/l10n_fr_state => OCA/l10n-france-20.0/l10n_fr_state
         'l10n_fr_state',
-        # OCA 20.0 : modules non disponibles en 20.0 (28/09/2026), à remettre après leur portage
-        # (bank-payment-alternative : account_payment_base_oca, account_payment_batch_oca, account_payment_base_oca_sale,
-        # account_payment_sepa_credit_transfer, account_payment_fr_lcr ; l10n-france : l10n_fr_intrastat_product,
-        # l10n_fr_siret, l10n_fr_department)
+        # Paiements (OCA bank-payment-alternative et l10n-france, 20.0) : ordres de paiement, virements SEPA, LCR
+        'account_payment_batch_oca',
+        'account_payment_base_oca_sale',
+        'account_payment_sepa_credit_transfer',
+        'account_payment_fr_lcr',
+        # OCA 20.0 : à remettre (l10n-france) : l10n_fr_intrastat_product (pas encore porté), l10n_fr_siret, l10n_fr_department
     ],
     # Analyse IA de la fiche technique : conversion des PDF en images
     # (Ubuntu 26.04 : apt install python3-pip poppler-utils ; pip install --break-system-packages --no-deps pdf2image)
@@ -56,8 +58,7 @@ InfoSaône - Module Odoo 20 pour Fromtome
         # v20 : feuilles de style déclarées dans la clé assets ci-dessous (views/assets.xml n'est plus chargé)
         # 'views/assets.xml',
         'views/account_move_view.xml',
-        # OCA 20.0 : account_payment_order (account_payment_batch_oca) non disponible en 20.0 (28/09/2026), à décommenter après son portage
-        # 'views/account_payment_order_views.xml',
+        'views/account_payment_order_views.xml',
         'views/mail_activity_views.xml',
         'views/mail_views.xml',
         'views/product_view.xml',
@@ -111,8 +112,7 @@ InfoSaône - Module Odoo 20 pour Fromtome
         'report/fiche_palette.xml',
         'report/listing_prix_client_template.xml',
         'report/listing_prix_client_liste_template.xml',
-        # OCA 20.0 : account_payment_order (account_payment_batch_oca) non disponible en 20.0 (28/09/2026), à décommenter après son portage
-        # 'report/report_account_payment_order.xml',
+        'report/report_account_payment_order.xml',
         'data/stock_picking_mail.xml',
         'data/ir_module_module.xml',
     ],
